@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Pit Boss Diagnostic Guide</title>
+    <style>
+        :root {
+            --primary-color: #D72600;
+            --secondary-color: #333;
+            --background-color: #f4f4f4;
+            --card-background: #ffffff;
+            --border-color: #ddd;
+            --text-color: #333;
+            --header-font: 'Arial Black', Gadget, sans-serif;
+            --body-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            font-family: var(--body-font);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+       .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+        }
+        header h1 {
+            margin: 0;
+            font-family: var(--header-font);
+            font-size: 2.5rem;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            background: #444;
+            padding: 0.5rem;
+            z-index: 1000;
+        }
+        nav ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: var(--primary-color);
+        }
+       .card {
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2, h3, h4 {
+            font-family: var(--header-font);
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+        details {
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+        summary {
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            outline: none;
+            position: relative;
+        }
+        summary::marker {
+            content: '';
+        }
+        summary::after {
+            content: '▶';
+            position: absolute;
+            right: 1rem;
+            transition: transform 0.2s;
+        }
+        details[open] > summary::after {
+            transform: rotate(90deg);
+        }
+       .details-content {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+       .troubleshooter-step {
+            border: 2px solid var(--primary-color);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+       .troubleshooter-step p {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+       .troubleshooter-step button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+       .troubleshooter-step button:hover {
+            background-color: var(--primary-color);
+        }
+       .result {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4CAF50;
+            padding: 15px;
+        }
+       .result a {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+       .hidden {
+            display: none;
+        }
+       .safety-warning {
+            background-color: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+        }
+       .maintenance-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+       .maintenance-list li {
+            margin-bottom: 10px;
+        }
+       .maintenance-list input {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Interactive Pit Boss Diagnostic Guide</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#troubleshooter">Troubleshooter</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#pellet-side">Pellet Side</a></li>
+            <li><a href="#gas-side">Gas Side</a></li>
+            <li><a href="#maintenance">Maintenance</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div id="troubleshooter" class="card">
+            <h2>Interactive Troubleshooter</h2>
+            <p>Answer the questions below to quickly diagnose the issue with your smoker.</p>
+            <div id="step-1" class="troubleshooter-step">
+                <p>1. Does the grill power on? (e.g., display lights up)</p>
+                <button onclick="showStep('step-2', 'yes')">Yes</button>
+                <button onclick="showStep('step-2', 'no')">No</button>
+            </div>
+
+            <div id="step-2" class="troubleshooter-step hidden">
+                <div id="step-2-yes">
+                    <p>2. Does the induction fan start running when the grill is powered on?</p>
+                    <button onclick="showStep('step-3', 'yes')">Yes</button>
+                    <button onclick="showStep('step-3', 'no')">No</button>
+                </div>
+                <div id="step-2-no" class="result hidden">
+                    The issue is with the power supply. <a href="#section-5.1">Go to Section 5.1: Power Supply Verification</a>.
+                </div>
+            </div>
+
+            <div id="step-3" class="troubleshooter-step hidden">
+                <div id="step-3-yes">
+                    <p>3. Does the auger turn and feed pellets into the fire pot? (Listen for pellets dropping).</p>
+                    <button onclick="showStep('step-4', 'yes')">Yes</button>
+                    <button onclick="showStep('step-4', 'no')">No</button>
+                </div>
+                <div id="step-3-no" class="result hidden">
+                    The lack of airflow is preventing ignition and heating. <a href="#section-3.2">Go to Section 3.2: Induction Fan Diagnostics</a>.
+                </div>
+            </div>
+
+            <div id="step-4" class="troubleshooter-step hidden">
+                <div id="step-4-yes">
+                    <p>4. Does the grill produce smoke but never ignite or heat up?</p>
+                    <button onclick="showStep('step-5', 'yes')">Yes</button>
+                    <button onclick="showStep('step-5', 'no')">No</button>
+                </div>
+                <div id="step-4-no" class="result hidden">
+                    A lack of fuel is preventing the fire from starting or being sustained. <a href="#section-4">Go to Section 4: Diagnosing the Fuel Delivery System</a>.
+                </div>
+            </div>
+
+            <div id="step-5" class="troubleshooter-step hidden">
+                <div id="step-5-yes">
+                    <p>5. Is the grill displaying an error code (e.g., Er1, ErH, Er2)?</p>
+                    <button onclick="showStep('step-6', 'yes')">Yes</button>
+                    <button onclick="showStep('step-6', 'no')">No</button>
+                </div>
+                <div id="step-5-no" class="result hidden">
+                    This points to a failure in the ignition system. The igniter (hot rod) is likely faulty. <a href="#section-5.2">Go to Section 5.2: The Igniter (Hot Rod)</a>.
+                </div>
+            </div>
+
+            <div id="step-6" class="troubleshooter-step hidden">
+                <div id="step-6-yes">
+                    <p>6. Is the temperature reading erratic, or does the grill consistently run much hotter or cooler than the setpoint?</p>
+                    <button onclick="showStep('step-7', 'yes')">Yes</button>
+                    <button onclick="showStep('step-7', 'no')">No</button>
+                </div>
+                <div id="step-6-no" class="result hidden">
+                    The control board is providing a specific diagnostic code. <a href="#section-6.1">Go to Section 6.1: Decoding Pit Boss Error Codes</a>.
+                </div>
+            </div>
+            
+            <div id="step-7" class="troubleshooter-step hidden">
+                 <div id="step-7-yes">
+                    <p>7. Have you recently checked pellet quality, performed a deep cleaning, and verified the correct startup procedure?</p>
+                    <button onclick="showStep('step-8', 'yes')">Yes</button>
+                    <button onclick="showStep('step-8', 'no')">No</button>
+                </div>
+                <div id="step-7-no" class="result hidden">
+                    This suggests a problem with the temperature measurement and control system. <a href="#section-6.2">Go to Section 6.2: The RTD Temperature Probe</a> and <a href="#section-7">Section 7: Addressing Temperature Inaccuracy</a>.
+                </div>
+            </div>
+            
+            <div id="step-8" class="troubleshooter-step hidden">
+                 <div id="step-8-yes" class="result hidden">
+                    If all foundational checks are complete and components seem to work, the issue may be advanced. Review <a href="#section-6">Section 6: Advanced Diagnostics</a> and <a href="#section-7">Section 7: Addressing Temperature Inaccuracy</a>.
+                </div>
+                <div id="step-8-no" class="result hidden">
+                    These are the most common causes of temperature issues. Address these foundational elements before assuming a component has failed. Start with <a href="#section-1">Section 1: Pre-Flight Check</a> and <a href="#section-2">Section 2: Essential Cleaning</a>.
+                </div>
+            </div>
+        </div>
+
+        <div id="safety" class="card">
+            <h2>Safety First & Required Tools</h2>
+            <details>
+                <summary>Safety First</summary>
+                <div class="details-content safety-warning">
+                    <p>Before performing any inspection, maintenance, or repair, it is imperative to observe the following safety precautions. Failure to do so can result in property damage, serious bodily injury, or even death.</p>
+                    <ul>
+                        <li><strong>Disconnect Power:</strong> Always unplug the grill from the electrical outlet before accessing any internal components, especially the control board, fan, auger, or igniter.[1, 2]</li>
+                        <li><strong>Allow Cooling:</strong> Never attempt to service a grill that is hot or still in operation. Ensure the fire is completely out and all surfaces are cool to the touch before moving or cleaning the unit.[1, 2]</li>
+                        <li><strong>Handle Hot Parts with Care:</strong> When operating the grill, use heat-resistant barbecue mitts or gloves. Accessible parts of the barbecue can become extremely hot.[1, 3]</li>
+                        <li><strong>Grease Fire Protocol:</strong> In the event of a grease fire, immediately turn the control dial to the "Off" position and leave the lid closed until the fire extinguishes itself. Do not throw water on a grease fire or attempt to smother it. Do not unplug the power cord.[3, 4]</li>
+                        <li><strong>Proper Ash Disposal:</strong> Ashes should be placed in a metal container with a tight-fitting lid. This container should be placed on a non-combustible surface, far from any flammable materials, until all cinders have thoroughly cooled before final disposal.[3, 4]</li>
+                    </ul>
+                </div>
+            </details>
+            <details>
+                <summary>Required Tools</summary>
+                <div class="details-content">
+                    <p>While many basic checks require no tools, a thorough diagnosis and repair will necessitate a small toolkit. The following items are recommended:</p>
+                    <ul>
+                        <li>Shop Vacuum (Wet/Dry recommended) [5, 6]</li>
+                        <li>Phillips Head Screwdriver [7, 8]</li>
+                        <li>Wire Brush and/or Putty Scraper (plastic recommended for some surfaces) [5, 9]</li>
+                        <li>Heat-Resistant Gloves [1]</li>
+                        <li>Mild Degreaser or a Water/Vinegar Solution [8, 10]</li>
+                        <li>Paper Towels or Clean Cloths</li>
+                        <li>(Optional, for advanced diagnostics) Digital Multimeter [11]</li>
+                        <li>(Optional, for advanced diagnostics) Infrared (IR) Heat Gun [12, 13]</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <div id="pellet-side" class="card">
+            <h2>Pellet Smoker Troubleshooting</h2>
+            <details id="section-1">
+                <summary>Section 1: The Pre-Flight Check: Foundational & Environmental Factors</summary>
+                <div class="details-content">
+                    <p>Before assuming an internal component has failed, it is crucial to eliminate all user-controlled variables. A significant percentage of perceived smoker malfunctions are not due to broken parts but are the direct result of poor fuel quality, improper operating procedures, or challenging environmental conditions.</p>
+                    <h4>1.1 The Critical Role of Pellet Quality</h4>
+                    <p>The wood pellets are the lifeblood of the smoker. Poor quality directly impacts performance.</p>
+                    <h5>Moisture Content</h5>
+                    <p>This is the single most common cause of fuel-related heating problems. Pellets must be stored in a dry, airtight container.[1, 14, 15] Damp pellets swell, lose density, and burn inefficiently, leading to low temperatures or auger jams.[15, 16, 17, 18] Perform a "snap test": a good pellet should snap crisply. If it crumbles, it's moist and should be replaced.[14, 16, 19]</p>
+                    <h5>Ash & Bark Content</h5>
+                    <p>Low-quality pellets with high bark content produce excessive ash, which can smother the fire by blocking air holes in the fire pot, causing temperature drops and swings.[14, 20, 21] Always use high-quality, food-grade hardwood pellets.[2, 20, 22]</p>
+                    <h4>1.2 Environmental Sabotage</h4>
+                    <p>Wind and cold can pull heat away from the grill, forcing it to work harder.[14, 23] Position the grill in a protected location. Ensure at least 36 inches of clearance for proper ventilation.[1, 14, 15]</p>
+                    <h4>1.3 The Startup Protocol</h4>
+                    <p>Failure to follow the correct startup procedure is a leading cause of issues.[24, 25]</p>
+                    <ol>
+                        <li><strong>Begin with the Lid OPEN:</strong> This is critical for oxygen flow and prevents a dangerous buildup of flammable smoke (backdraft).[24, 23, 25, 26]</li>
+                        <li><strong>Set to "Smoke":</strong> Turn the dial to the "Smoke" setting.[24]</li>
+                        <li><strong>Prime if Necessary:</strong> If the auger is empty, press and hold the "Prime" button until you hear pellets drop into the fire pot.[15, 24]</li>
+                        <li><strong>Wait for Ignition (5-10 mins):</strong> With the lid still open, wait for the igniter to light the pellets. You will see thick white smoke, then hear a "torchy roar" as the fire establishes, and the smoke thins to a light blue.[15, 24, 23, 26]</li>
+                        <li><strong>Close Lid and Set Temperature:</strong> Only after the fire is established and heavy smoke clears, close the lid and set your desired cooking temperature.[24, 23]</li>
+                    </ol>
+                </div>
+            </details>
+            <details id="section-2">
+                <summary>Section 2: The First Line of Defense: Essential Cleaning</summary>
+                <div class="details-content">
+                    <p>A dirty grill is a malfunctioning grill. Regular cleaning is a fundamental aspect of the smoker's function.</p>
+                    <h4>2.1 Fire Pot and Barrel Maintenance</h4>
+                    <p>The fire pot must have unobstructed airflow. Ash buildup blocks air holes, starving the fire of oxygen and causing temperatures to drop.[14, 21] The fire pot should be vacuumed clean of all ash before every cook, or at least every 15-20 hours of use.[5, 17, 27] Also vacuum the bottom of the grill barrel.[5, 6, 9, 28]</p>
+                    <h4 id="section-2.2">2.2 Cleaning the Internal Temperature (RTD) Probe</h4>
+                    <p>The RTD probe is the control board's "eyes." A buildup of grease and carbon acts as an insulator, causing the probe to read a lower temperature than actual. The controller then over-feeds pellets, causing the grill to run too hot.[23, 29, 30] Gently wipe the probe clean with a paper towel and a mild degreaser or a 1:1 water/vinegar solution. Be careful not to bend or damage it.[8, 10, 12]</p>
+                    <h4>2.3 Grease Management</h4>
+                    <p>Excessive grease buildup on the flame broiler or in the grease bucket is a serious fire hazard.[3, 31] A grease fire will cause a rapid, uncontrolled temperature spike and can trigger an `ErH` error.[10, 21] Regularly scrape the flame broiler and empty the grease bucket.[5, 14, 27] Pit Boss advises against wrapping the heat deflector in foil.[5, 32]</p>
+                </div>
+            </details>
+            <details id="section-3">
+                <summary>Section 3: Diagnosing the Airflow System</summary>
+                <div class="details-content">
+                    <h4>3.1 Chimney and Vent Inspection</h4>
+                    <p>The chimney cap is a rain cover, not a damper. It should be raised to its highest position (at least a 1-inch gap) for proper exhaust flow.[15, 23] A low cap creates backpressure and temperature instability. Ensure all other vents are clear.[15]</p>
+                    <h4 id="section-3.2">3.2 Induction Fan Diagnostics</h4>
+                    <p>The induction fan provides oxygen to the fire. If it fails, the grill will smoke heavily but not heat up.[15, 16] The fan should run continuously.
+                    <br><strong>Diagnostic Steps:</strong>
+                    <ol>
+                        <li><strong>Power Off and Unplug.</strong></li>
+                        <li><strong>Visual/Manual Inspection:</strong> Remove the hopper access panel. Check for obstructions (debris, wires). Gently spin the fan blades to see if they move freely. A sticky fan can sometimes be freed with a light spray of WD-40 or a manual "kickstart" spin.[16, 21, 33]</li>
+                        <li><strong>Electrical Connection Check:</strong> Disconnect and firmly reconnect the fan's wire connector (typically yellow wires) to the control board.[16, 21, 33]</li>
+                        <li><strong>Advanced Test:</strong> If the fan still doesn't run, you can swap its connector with the auger motor's connector on the control board. If the fan now runs when the auger should, the control board is faulty. If it still doesn't run, the fan motor has failed.[34]</li>
+                    </ol>
+                    </p>
+                    <h4>3.3 Internal Component Configuration</h4>
+                    <p>The flame broiler plate must be installed correctly, at a slight angle (higher on the left, lower on the right).[14, 16, 19] If installed flat, it can cause erratic temperatures. The flame broiler's sliding cover must be fully closed for indirect cooking to prevent overheating.[14, 15]</p>
+                </div>
+            </details>
+            <details id="section-4">
+                <summary>Section 4: Diagnosing the Fuel Delivery System</summary>
+                <div class="details-content">
+                    <h4>4.1 Identifying and Clearing Auger Jams</h4>
+                    <p>An auger jam is a mechanical blockage, almost always caused by moisture-exposed pellets that swell and solidify in the auger tube.[16, 17, 18, 21]
+                    <br><strong>Symptoms:</strong> Grill fails to heat, fire goes out, `Err` code with blinking `PELLET` icon, fan runs but no sound of pellets dropping.[13, 35]
+                    <br><strong>Clearing a Jam:</strong> This requires disassembly.
+                    <ol>
+                        <li>Unplug and cool the grill.</li>
+                        <li>Empty all pellets from the hopper.</li>
+                        <li>Remove the hopper access panel.</li>
+                        <li>Disconnect the auger motor wires.</li>
+                        <li>Remove the set screw securing the motor.</li>
+                        <li>Pull the auger screw out of the tube (may require force).[16, 36]</li>
+                        <li>Meticulously scrape the solidified pellet mass from the auger and inside the tube.[16, 21]</li>
+                        <li>Reassemble.</li>
+                    </ol>
+                    <strong>Prevention:</strong> Store pellets in an airtight container and empty the hopper after use.[1, 3, 14]
+                    </p>
+                    <h4>4.2 Testing the Auger Motor</h4>
+                    <p>If the auger is clear but won't turn, check the motor.
+                    <ol>
+                        <li><strong>Check Connections:</strong> Disconnect and reconnect the auger motor's wire connector (typically red wires) to the control board.[16, 21]</li>
+                        <li><strong>Check for Binding:</strong> Ensure the small fan on the back of the motor isn't bent and binding.[37] Some users report that slightly loosening the four gearbox mounting screws can free a bound motor.[38]</li>
+                        <li><strong>Confirm Failure:</strong> If all else fails, the motor itself has likely failed and needs replacement.[21]</li>
+                    </ol>
+                    </p>
+                </div>
+            </details>
+            <details id="section-5">
+                <summary>Section 5: Diagnosing the Ignition and Electrical Systems</summary>
+                <div class="details-content">
+                    <h4 id="section-5.1">5.1 Power Supply Verification</h4>
+                    <ul>
+                        <li><strong>Outlet and Cord:</strong> Ensure the wall outlet works and inspect the power cord for damage.[15, 21] Avoid using extension cords if possible.[13]</li>
+                        <li><strong>GFCI Outlet Trips:</strong> A frequently tripping GFCI outlet is a strong indicator of a failing electrical component, most commonly the igniter (hot rod).[15] To test, unplug the grill, disconnect the igniter wires (purple/white), and plug the grill back in. If the GFCI no longer trips, the igniter is faulty.</li>
+                        <li><strong>Internal Fuse:</strong> If the display is blank, the glass tube fuse on the control board may have blown.[15, 21]</li>
+                    </ul>
+                    <h4 id="section-5.2">5.2 The Igniter (Hot Rod)</h4>
+                    <p>The igniter is a heating element that lights the pellets at startup. It is a consumable part with a finite lifespan.[39]
+                    <br><strong>Symptoms:</strong> Fan runs, auger feeds pellets, but the grill only smokes and never ignites. The fire pot overfills with unburnt pellets.[4, 39] May display an `Er2` code.[10] You should feel radiant heat from the fire pot after a minute if it's working.[16, 19]
+                    <br><strong>Replacement:</strong>
+                    <ol>
+                        <li>Unplug and cool the grill.</li>
+                        <li>Remove grates, grease tray, and flame broiler.</li>
+                        <li>Remove the four screws holding the fire pot and lift it out.[7]</li>
+                        <li>Loosen the small set screw on the side of the fire pot and slide the old igniter out.[7, 40]</li>
+                        <li>Access the control board and disconnect the old igniter's wires (purple/white).[7]</li>
+                        <li>Install the new igniter, ensuring the tip protrudes 1/4 to 1/2 inch into the fire pot, and tighten the set screw.[7]</li>
+                        <li>Reconnect wires and reassemble the grill.</li>
+                    </ol>
+                    </p>
+                </div>
+            </details>
+            <details id="section-6">
+                <summary>Section 6: Advanced Diagnostics: The Control System</summary>
+                <div class="details-content">
+                    <h4 id="section-6.1">6.1 Decoding Pit Boss Error Codes</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Error Code</th>
+                                <th>Meaning</th>
+                                <th>Likely Cause(s) & Troubleshooting Section</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>`ErH`</strong></td>
+                                <td>Overheating</td>
+                                <td>Internal temp > 550°F. Caused by grease fire, excess fuel, or faulty/dirty RTD probe. (Sections 2.3, 2.2, 6.2) [10, 35]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`ErP`</strong></td>
+                                <td>Improper Shut Down</td>
+                                <td>Grill was unplugged during operation or power outage. Turn off and restart. [35]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`Er1`, `Erl`, `Err`</strong></td>
+                                <td>RTD Probe Fault</td>
+                                <td>No signal from RTD probe. Caused by loose/damaged wire or broken probe. (Section 6.2) [10, 12, 35]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`Er2`</strong></td>
+                                <td>Ignition Failure</td>
+                                <td>Grill failed to reach temp in time. Caused by failed igniter, wet pellets, or empty hopper. (Sections 5.2, 1.1) [10]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`noP`</strong></td>
+                                <td>Meat Probe Fault</td>
+                                <td>Issue with plug-in meat probe, not the main RTD. Check probe connection. [10, 35]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`Err` + Blinking `PELLET`/`AUGER`</strong></td>
+                                <td>Fuel Delivery Failure</td>
+                                <td>Empty hopper or jammed auger. (Section 4.1) [13, 35]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`Err` + Blinking `IGNITOR`</strong></td>
+                                <td>Igniter Circuit Fault</td>
+                                <td>Failed igniter. (Section 5.2) [35]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>`Err` + Blinking `FAN`</strong></td>
+                                <td>Fan Circuit Fault</td>
+                                <td>Failed fan or bad connection. (Section 3.2) [35]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 id="section-6.2">6.2 The RTD Temperature Probe: In-depth Testing</h4>
+                    <ul>
+                        <li><strong>Hard Failure (Er1 Code):</strong> Indicates a complete loss of connection. Check the wire connection at the control board. If secure, the probe's internal wire has likely snapped and it must be replaced.[12, 35]</li>
+                        <li><strong>Testing for Inaccuracy (No Error Code):</strong> If the grill runs consistently too hot or cold, the probe may be inaccurate. Place a reliable third-party thermometer probe next to the RTD probe and compare readings after 20-30 minutes. A large, consistent discrepancy indicates an issue. An infrared (IR) heat gun aimed at the RTD probe can also be used for a quick check.[12, 13]</li>
+                        <li><strong>Replacement:</strong> The RTD is a consumable part. Unplug the grill, disconnect wires from the control board, remove the two screws holding it inside the chamber, and install the new one.[12, 41]</li>
+                    </ul>
+                    <h4>6.3 Control Board Malfunctions</h4>
+                    <p>If all other components are confirmed functional, the control board itself may have failed.[21, 35] Symptoms include a blank/garbled display, erratic behavior, or unresponsiveness.[37] A visual inspection may reveal burnt spots.[42] A faulty board must be replaced.</p>
+                </div>
+            </details>
+            <details id="section-7">
+                <summary>Section 7: Addressing Temperature Inaccuracy vs. Component Failure</summary>
+                <div class="details-content">
+                    <p>Sometimes, all components work perfectly, but the grill still runs cooler than the setpoint. This is often a design characteristic, not a failure.</p>
+                    <h4>7.1 Understanding the "Hot Air Gap"</h4>
+                    <p>In many Pit Boss models, the curved flame broiler rests on a flat ledge, creating a gap. A jet of superheated air from the fire pot blows through this gap directly onto the RTD probe.[32, 43] This "tricks" the probe into reading a temperature higher than the true ambient temperature of the cooking chamber. The control board then cuts back on fuel, causing the grill to run cooler than the setpoint.[32] This is why some grills struggle at low temps but perform better at high temps.[23]</p>
+                    <h4>7.2 Aftermarket Solutions</h4>
+                    <ul>
+                        <li><strong>Heat Deflector:</strong> A custom piece of metal that blocks the "hot air gap," forcing the RTD probe to read the true ambient temperature, dramatically improving accuracy. A wadded ball of foil can be used for a temporary test.[32]</li>
+                        <li><strong>Flame Tamer:</strong> A heavy steel plate that sits over the fire pot to diffuse intense direct heat more evenly across the cooking surface, reducing hot spots.[32]</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <div id="gas-side" class="card">
+            <h2>Gas Side Troubleshooting (Combo Units)</h2>
+            <details id="section-8">
+                <summary>Section 8: Troubleshooting the Gas Side</summary>
+                <div class="details-content">
+                    <p>Most gas-side heating issues are related to the propane regulator's safety mechanism being inadvertently tripped.</p>
+                    <h4>8.1 The Gas Regulator: Reset Procedure</h4>
+                    <p>Low flames and an inability to get hot are almost always caused by the regulator's safety bypass valve being tripped.[44, 45, 46, 47] This happens when it detects a sudden pressure drop (like when burner knobs are on before the tank valve is opened), interpreting it as a major leak.[45, 46]
+                    <br><strong>Regulator Reset Procedure:</strong>
+                    <ol>
+                        <li>Open the gas grill lid.</li>
+                        <li>Turn all burner knobs to OFF.</li>
+                        <li>Turn the propane tank valve completely OFF.</li>
+                        <li>Disconnect the regulator hose from the tank.</li>
+                        <li>Turn all burner knobs to HIGH and wait for at least two minutes.</li>
+                        <li>Turn all burner knobs back to OFF.</li>
+                        <li>Securely reconnect the regulator hose to the tank.</li>
+                        <li><strong>VERY SLOWLY</strong> open the valve on the propane tank.</li>
+                        <li>Light the grill normally.[45, 46, 48]</li>
+                    </ol>
+                    </p>
+                    <h4>8.2 Diagnosing Low Flame and Clogged Burners</h4>
+                    <ul>
+                        <li><strong>Faulty Regulator:</strong> If a reset doesn't work, the regulator itself may have failed. Try a known-good regulator to confirm.[44, 49]</li>
+                        <li><strong>Signs of a Bad Regulator:</strong> Lazy yellow/orange flames (instead of crisp blue), popping sounds, or flames floating above the burner ports.[45, 48]</li>
+                        <li><strong>Clogged Orifices/Burners:</strong> Insects can build nests in burner tubes, and small brass orifices can get clogged. To clean, turn off the gas, disconnect the tank, remove the gas valve assembly, unscrew the small brass orifice fittings, and clean them with a thin wire and solvent.[44]</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <div id="maintenance" class="card">
+            <h2>Conclusion: Preventative Maintenance Checklist</h2>
+            <p>Proactive maintenance is the most effective way to ensure long-term reliability.</p>
+            <h4>Before Every Cook</h4>
+            <ul class="maintenance-list">
+                <li><label><input type="checkbox"> Check Pellet Quality (snap test).[16, 19]</label></li>
+                <li><label><input type="checkbox"> Clean the Fire Pot (vacuum all ash).[5, 14]</label></li>
+                <li><label><input type="checkbox"> Check Grease Bucket.</label></li>
+            </ul>
+            <h4>After Every 2-3 Cooks</h4>
+            <ul class="maintenance-list">
+                <li><label><input type="checkbox"> Deep Clean Barrel (vacuum all ash).[6, 9]</label></li>
+                <li><label><input type="checkbox"> Scrape Heat Deflector.[5]</label></li>
+                <li><label><input type="checkbox"> Clean RTD Temperature Probe.[8, 10]</label></li>
+            </ul>
+            <h4>Monthly (with regular use)</h4>
+            <ul class="maintenance-list">
+                <li><label><input type="checkbox"> Empty and Clean Hopper.</label></li>
+                <li><label><input type="checkbox"> Inspect Fan for debris and free spin.[21, 33]</label></li>
+                <li><label><input type="checkbox"> Inspect Wiring connections.</label></li>
+            </ul>
+            <h4>Annually / Before Long-Term Storage</h4>
+            <ul class="maintenance-list">
+                <li><label><input type="checkbox"> Run Auger Empty to clear all pellets.[1, 2]</label></li>
+                <li><label><input type="checkbox"> Perform a full deep clean.</label></li>
+                <li><label><input type="checkbox"> Check for corrosion.</label></li>
+                <li><label><input type="checkbox"> Store properly (clean, empty, dry, covered).[3, 14]</label></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showStep(nextStepId, answer) {
+            const currentStep = document.getElementById(nextStepId).parentNode;
+            const allSteps = document.querySelectorAll('.troubleshooter-step');
+            
+            // Hide all subsequent steps to allow changing answers
+            let foundCurrent = false;
+            allSteps.forEach(step => {
+                if (foundCurrent) {
+                    step.classList.add('hidden');
+                }
+                if (step === currentStep) {
+                    foundCurrent = true;
+                }
+            });
+
+            const nextStepElement = document.getElementById(nextStepId);
+            if (nextStepElement) {
+                nextStepElement.classList.remove('hidden');
+                
+                const yesDiv = nextStepElement.querySelector('#' + nextStepId + '-yes');
+                const noDiv = nextStepElement.querySelector('#' + nextStepId + '-no');
+
+                if (answer === 'yes') {
+                    if (yesDiv) yesDiv.classList.remove('hidden');
+                    if (noDiv) noDiv.classList.add('hidden');
+                } else {
+                    if (noDiv) noDiv.classList.remove('hidden');
+                    if (yesDiv) yesDiv.classList.add('hidden');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
